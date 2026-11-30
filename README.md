@@ -1,5 +1,7 @@
 # Proxy DNS cu blocklist
 
+[![CI](https://github.com/vladfyl-git/dns-proxy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vladfyl-git/dns-proxy/actions/workflows/ci.yml)
+
 Un filtru DNS asemănător cu Pi-hole, scris de la zero în Python (fără dependențe externe).
 Primește interogări DNS pe UDP și TCP, le trimite unui resolver real și întoarce răspunsul;
 domeniile din blocklist primesc `NXDOMAIN`.
@@ -175,8 +177,23 @@ python3 -m venv .venv
 Testele acoperă parsarea DNS (inclusiv pachete malformate), blocklist, cache (cu ceas fals),
 rate limiter, izolarea cookie-urilor si optiunilor EDNS in cache, logica proxy,
 pagina web/API/resursele statice si un test cap-coada UDP+TCP cu upstream fals local.
-CI ruleaza Ruff, pytest si `docker build` pe fiecare PR si la push pe `main`;
-existenta configuratiei nu inlocuieste o rulare verde pe GitHub.
+CI ruleaza Ruff, pytest, validarea configuratiei Compose si `docker build` pe
+fiecare PR si la push pe `main`. Dupa build, porneste imaginea si testeaza efectiv
+blocarea DNS prin UDP/TCP, contoarele HTTP si prezenta resurselor panoului.
+Testul containerului foloseste porturi aleatoare legate doar de loopback,
+nu modifica DNS-ul sistemului si elimina containerul propriu la final.
+Nu are nevoie de un resolver extern: verifica domenii blocate; forwarding-ul
+este verificat separat de testul de integrare cu upstream fals.
+
+Pentru a rula si testul Docker local:
+
+```bash
+docker build -t dnsproxy:ci .
+env DNSPROXY_TEST_IMAGE=dnsproxy:ci .venv/bin/pytest -q
+```
+
+Fara `DNSPROXY_TEST_IMAGE`, testul containerului este omis explicit, iar restul
+suitei poate rula fara Docker.
 
 ## Scenariu de demo (10 minute)
 

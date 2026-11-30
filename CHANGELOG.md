@@ -23,6 +23,9 @@
 - Teste de regresie pentru cookie-uri DNS, flag-uri si setari EDNS;
   teste HTTP pentru panou, resurse statice si restrictia rutelor.
 - Instructiuni pentru demo, revenirea la DNS-ul initial si raport de verificare.
+- Test automat al imaginii Docker cu cereri DNS UDP/TCP si verificarea panoului HTTP,
+  inclus in CI, fara dependenta de DNS extern.
+- Badge CI in README si excluderea fisierelor `.env` din Git.
 
 Versiunea `v1.0` si data publicarii vor fi adaugate dupa finalizarea verificarilor,
 review-urilor si lansarii reale in repository.

@@ -9,8 +9,10 @@ intre echipe si nu certifica finalizarea procesului GitHub Classroom.
 
 - Implementate: UDP, forwarding, blocklist cu subdomenii si NXDOMAIN, cache LRU
   cu TTL descrescator, TCP, rate limiting si statistici web.
-- Ruff si toate cele 27 de teste pytest au trecut la verificarea locala; testele de integrare
-  folosesc un upstream fals local, fara dependenta de internet.
+- Ruff si toate cele 28 de teste pytest au trecut la verificarea locala, inclusiv
+  smoke test-ul containerului. Fara `DNSPROXY_TEST_IMAGE`, ruleaza 27 de teste,
+  iar testul Docker este omis explicit. Testele de integrare folosesc un upstream
+  fals local, fara dependenta de internet.
 - Docker a fost construit si pornit cu utilizator non-root, filesystem read-only,
   capabilitati eliminate si `no-new-privileges`.
 - Interogarile reale prin proxy au demonstrat rezolvare pentru domenii permise
@@ -18,6 +20,9 @@ intre echipe si nu certifica finalizarea procesului GitHub Classroom.
   cresterea contorului de cache.
 - Panoul a fost verificat in browser pentru actualizari live, grafic, layout mobil,
   afisarea domeniilor ca text, eroare de conexiune si revenire automata.
+- Repository-ul este disponibil la https://github.com/vladfyl-git/dns-proxy.
+  CI a rulat cu succes pe GitHub; aceasta nu confirma inscrierea prin Classroom
+  sau efectuarea review-urilor intre colegi.
 
 ## Probleme intalnite si rezolvare
 
@@ -66,8 +71,9 @@ Rate limiting-ul per IP poate limita mai multi clienti aflati in spatele NAT.
 ## Ce trebuie completat de echipa inaintea predarii
 
 - [ ] Creat/utilizat repository-ul GitHub Classroom.
+- [x] Repository GitHub creat si cod incarcat.
 - [ ] Contributii reale, commit-uri regulate, PR-uri si review-uri conform fisei.
-- [ ] CI verde pe GitHub: Ruff, pytest si build Docker.
+- [x] CI verde pe GitHub: Ruff, pytest si build Docker.
 - [ ] Demo-urile intermediare cerute si pregatirea prezentarii finale de 10 minute.
 - [ ] Fiecare membru poate explica protocolul si codul prezentat.
 - [ ] Testare bug bounty autorizata intre echipe, cu rapoarte si rezultate reale.
