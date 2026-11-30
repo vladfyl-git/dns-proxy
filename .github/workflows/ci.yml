@@ -3,9 +3,12 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,4 +17,9 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: pytest -v
-      - run: docker build -t dnsproxy .
+      - run: docker compose config --quiet
+      - run: docker build -t dnsproxy:ci .
+      - name: Test container UDP, TCP si dashboard
+        env:
+          DNSPROXY_TEST_IMAGE: dnsproxy:ci
+        run: pytest -v tests/test_container.py
