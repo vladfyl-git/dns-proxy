@@ -1,0 +1,6 @@
+# Un domeniu pe linie (sau format hosts). Subdomeniile sunt blocate automat.
+doubleclick.net
+googlesyndication.com
+ads.example.com
+tracker.example.com
+0.0.0.0 telemetry.example.org
